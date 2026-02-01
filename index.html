@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>AdamGaming</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#00f5ff;
+  --accent2:#ff00cc;
+  --bg:#050505;
+  --glass: rgba(255,255,255,0.05);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Orbitron',sans-serif;
+  background:#050505;
+  color:#fff;
+  overflow-x:hidden;
+  transition: background 1s;
+  position: relative;
+  z-index:0;
+}
+
+/* PARTICLES */
+.particle{
+  position:fixed;
+  background:var(--accent2);
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  animation:moveParticle linear infinite;
+  opacity:0.8;
+  z-index:0;
+}
+@keyframes moveParticle{
+  0%{transform:translateY(0) translateX(0);}
+  50%{transform:translateY(-50px) translateX(50px);}
+  100%{transform:translateY(0) translateX(0);}
+}
+
+/* HERO */
+#hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 20px;
+  position: relative;
+  z-index: 1;
+}
+#hero h1{
+  font-size:5rem;
+  margin-bottom:20px;
+  color:var(--accent);
+  transition: text-shadow 0.5s;
+}
+#hero h1.shiny{
+  text-shadow: 0 0 10px #ff00cc, 0 0 20px #00f5ff, 0 0 30px #ffea00;
+}
+#hero p{
+  font-size:1.5rem;
+  margin-bottom:40px;
+  color:#aaa;
+}
+.menu-btn{
+  padding:15px 50px;
+  border:none;
+  border-radius:50px;
+  background:var(--accent);
+  color:#000;
+  font-size:1.2rem;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu-btn:hover{
+  transform: scale(1.1);
+  box-shadow:0 0 25px var(--accent);
+}
+
+/* RÓLAM */
+#about{
+  padding:100px 20px;
+  text-align:center;
+  background:#111;
+  transition: background 1s;
+  position: relative;
+  z-index: 1;
+}
+#about h2{
+  font-size:3rem;
+  color:var(--accent);
+  margin-bottom:30px;
+  text-shadow:0 0 10px var(--accent);
+}
+#about img{
+  width:220px;
+  border-radius:20px;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+  box-shadow:0 0 15px var(--accent2);
+}
+#about img:hover{
+  transform: scale(1.1);
+  box-shadow:0 0 35px var(--accent2);
+  filter: brightness(1.3);
+}
+#about p{
+  margin-top:20px;
+  font-size:1.2rem;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+  color:#ddd;
+}
+
+/* GALÉRIA */
+.gallery-section{
+  padding:50px 20px;
+  text-align:center;
+  position: relative;
+  z-index: 1;
+}
+.gallery-section h3{
+  font-size:2rem;
+  color:var(--accent);
+  margin-bottom:30px;
+  text-shadow:0 0 10px #00f5ff;
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  justify-items:center;
+}
+.gallery img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:15px;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.5s, filter 0.5s;
+  box-shadow:0 0 10px #00f5ff;
+}
+.gallery img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 30px var(--accent);
+  filter: brightness(1.2) drop-shadow(0 0 15px #ff00cc);
+}
+
+/* SOCIALS */
+.socials{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-bottom:20px;
+  gap:20px;
+  position: relative;
+  z-index:1;
+}
+.socials h3{
+  color:var(--accent);
+  font-size:2rem;
+  text-align:center;
+  text-shadow:0 0 10px #00f5ff;
+}
+.socials .buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.socials .social{
+  position:relative;
+  padding:12px 20px;
+  border-radius:15px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:.3s;
+  background:var(--glass);
+  backdrop-filter: blur(10px);
+  border:1px solid var(--accent);
+  overflow:hidden;
+}
+.socials .social img{width:28px;}
+.socials .social span{
+  position:relative;
+  z-index:1;
+}
+.socials .social:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px #00f5ff;
+}
+
+/* MENETREND */
+.schedule{
+  margin-top:5px;
+  text-align:center;
+}
+.schedule h3{
+  font-size:2rem;
+  color:var(--accent);
+  margin-bottom:15px;
+  text-shadow:0 0 10px #00f5ff;
+}
+.schedule p{
+  font-size:1.2rem;
+  color:#ddd;
+  line-height:2;
+}
+.schedule p img{
+  width:20px;
+  vertical-align:middle;
+  margin-right:6px;
+}
+
+/* MODAL */
+#modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+#modal img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  #hero h1{font-size:3rem;}
+  #hero p{font-size:1.2rem;}
+  #about h2{font-size:2.5rem;}
+  .gallery-section h3{font-size:1.5rem;}
+  .socials h3{font-size:1.5rem;}
+  .schedule h3{font-size:1.5rem;}
+  .schedule p{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <h1 id="main-title">AdamGaming</h1>
+  <p>Streamer • Gamer • Content Creator</p>
+  <button class="menu-btn" onclick="scrollToAbout()">Rólam</button>
+</section>
+
+<!-- RÓLAM -->
+<section id="about">
+  <h2>Rólam</h2>
+  <img src="adamgaming" id="about-img">
+  <p>Szia! AdamGaming vagyok, szenvedélyes streamer és gamer. Kattints a képre, hogy a háttér neon színekbe váltson, és a felirat intenzívebben csillogjon! Újra kattintva visszaáll a fekete háttér.</p>
+</section>
+
+<!-- GALÉRIA -->
+<section class="gallery-section">
+  <h3>🎮 Játékok</h3>
+  <div class="gallery">
+    <img src="https://i.ytimg.com/vi_webp/9Pz20vF8qIw/maxresdefault.webp">
+    <img src="https://images.launchbox-app.com/d51bbcb1-6233-412e-8b9b-00d8ae06171a.jpg">
+    <img src="https://img.freepik.com/premium-photo/fortnite-wallpaper-4k-gaming-wallpaper_1203138-176632.jpg?semt=ais_hybrid>">
+    <img src="https://wallpapercave.com/wp/wp6540237.png">
+</section>
+
+<!-- SOCIALS -->
+<div class="socials">
+  <h3>🌐 Kövess mindenhol</h3>
+  <div class="buttons">
+    <div class="social" onclick="openLink('https://instagram.com/adam_gaming352')"><span><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png"> Instagram</span></div>
+    <div class="social" onclick="openLink('https://www.tiktok.com/@adam_gaming37')"><span><img src="https://yt3.ggpht.com/a/AATXAJwvj88APOVwu8B9utm-ad3aMP2JyzMIq5sqUg=s900-c-k-c0xffffffff-no-rj-mo"> TikTok</span></div>
+    <div class="social" onclick="openLink('https://www.twitch.tv/httpsad4m')"><span><img src="https://i.pinimg.com/originals/5a/e0/4f/5ae04f03c80cfb1085b561bea556cbe8.jpg"> Twitch</span></div>
+    <div class="social" onclick="openLink('https://www.youtube.com/@adam_gaming352')"><span><img src="https://www.mobiflip.de/wp-content/uploads/2013/08/youtube_play_icon.jpg"> YouTube</span></div>
+    <div class="social" onclick="openLink('https://www.snapchat.com/add/vinnyik_adam')"><span><img src="https://holatelcel.com/wp-content/uploads/2017/01/Snapchat-logo.jpg"> Snapchat</span></div>
+    <div class="social" onclick="openLink('https://https://discord.gg/crWjCzTe)"><span><img src="https://play-lh.googleusercontent.com/0oO5sAneb9lJP6l8c6DH4aj6f85qNpplQVHmPmbbBxAukDnlO7DarDW0b-kEIHa8SQ">Discord</span></div>
+  </div>
+</div>
+ <!-- MENETREND -->
+  <div class="schedule">
+    <h3>📅 Menetrend</h3>
+    <p>
+      <img src="https://iconape.com/wp-content/files/ea/110921/png/110921.png"> Kedd - 20:00<br>
+      <img src="https://i.pinimg.com/originals/5a/e0/4f/5ae04f03c80cfb1085b561bea556cbe8.jpg"> Csütörtök - 20:00<br>
+      <img src="https://iconape.com/wp-content/files/ea/110921/png/110921.png"> Szombat - 20:00
+    </p>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal"><img></div>
+
+<script>
+/* SCROLL TO ABOUT */
+function scrollToAbout(){
+  document.getElementById('about').scrollIntoView({behavior:'smooth'});
+}
+
+/* SOCIAL LINKS */
+function openLink(url){window.open(url,'_blank');}
+
+/* GALLERY MODAL */
+document.querySelectorAll('.gallery img').forEach(img=>{
+  img.onclick=()=>{
+    const modal=document.getElementById('modal');
+    modal.style.display='flex';
+    modal.querySelector('img').src=img.src;
+  };
+});
+document.getElementById('modal').onclick=()=>document.getElementById('modal').style.display='none';
+
+/* RÓLAM KÉPRE KATTINTÁS (toggle háttér) */
+let neonOn=false;
+document.getElementById('about-img').onclick=()=>{
+  if(!neonOn){
+    document.body.style.background="linear-gradient(135deg, #ff00cc, #00ffff, #ffea00)";
+    document.getElementById('main-title').classList.add('shiny');
+  } else {
+    document.body.style.background="#050505";
+    document.getElementById('main-title').classList.remove('shiny');
+  }
+  neonOn = !neonOn;
+};
+
+/* PARTICLES */
+for(let i=0;i<80;i++){
+  let p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*window.innerWidth+'px';
+  p.style.top=Math.random()*window.innerHeight+'px';
+  p.style.width=1+Math.random()*2+'px';
+  p.style.height=1+Math.random()*2+'px';
+  p.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
